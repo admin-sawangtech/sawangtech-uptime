@@ -1,10 +1,10 @@
-Last daily check: 2026-12-16 08:33 UTC
+Last daily check: 2026-12-16 09:10 UTC
 
 | Site | Status | HTTP | Time (s) |
 |---|---|---|---|
-| Account | UP | 200 | 1.043052 |
-| TapSign | UP | 200 | 0.482332 |
-| StafHub | UP | 200 | 1.267467 |
-| Starvia | UP | 200 | 1.559437 |
-| Youwdin-Class | UP | 200 | 1.157778 |
-| GoKedai | UP | 200 | 1.283606 |
+| Account | UP | 200 | 1.002899 |
+| TapSign | UP | 200 | 0.227900 |
+| StafHub | UP | 200 | 1.213354 |
+| Starvia | UP | 200 | 1.538985 |
+| Youwdin-Class | UP | 200 | 1.092599 |
+| GoKedai | UP | 200 | 1.260569 |
