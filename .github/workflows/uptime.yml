@@ -1,0 +1,24 @@
+name: Uptime
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sites
+        run: ./check.sh && cat report.md >> "$GITHUB_STEP_SUMMARY" || { cat report.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+      # Daily heartbeat commit keeps GitHub from pausing the schedule after 60 quiet days.
+      - name: Daily heartbeat
+        if: always()
+        run: |
+          if [ "$(date -u +%H%M)" \< "0010" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            { echo "Last daily check: $(date -u +'%Y-%m-%d %H:%M UTC')"; echo; cat report.md; } > STATUS.md
+            git config user.name "uptime-bot"; git config user.email "uptime-bot@users.noreply.github.com"
+            git add STATUS.md && git commit -m "Daily status" && git push || true
+          fi

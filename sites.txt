@@ -1,0 +1,6 @@
+Account https://account.sawangtech.com/users/sign_in
+TapSign https://tapsign.sawangtech.com
+StafHub https://stafhub.sawangtech.com
+Starvia https://starvia.youwdin.com
+Youwdin-Class https://class.youwdin.com
+GoKedai https://gokedai.com
